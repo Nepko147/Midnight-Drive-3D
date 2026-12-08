@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using VContainer;
 
 public class Settings_Audio : MonoBehaviour
@@ -7,7 +8,11 @@ public class Settings_Audio : MonoBehaviour
     [SerializeField] private AudioChannelType audioChannelType; // Указываем тип в инспекторе (Master, Music или SFX)
 
     [Header("UI Links")]
-    [SerializeField] private Audio_Button volumeButton;
+
+    [SerializeField] private UI_Button muteButton; // <-- Обычный UI_Button!
+    [SerializeField] private Image muteIconImage;
+    [SerializeField] private Sprite muteSprite;
+    [SerializeField] private UI_FillSpriteVisualizer buttonFillVisualizer;
     [SerializeField] private Audio_Slider volumeSlider;
     
     private AudioManager audioManager; // Кэшированная ссылка AudioManager
@@ -28,15 +33,15 @@ public class Settings_Audio : MonoBehaviour
     private void OnEnable()
     {
         // Подписываемся на события UI
-        if (volumeButton != null) 
+        if (muteButton != null) 
         { 
-            volumeButton.OnClicked += OnMuteClicked;
+            muteButton.AddListener(OnMuteClicked);
         } 
 
         if (volumeSlider != null) 
         { 
             volumeSlider.OnValueChanged += OnSliderChanged;
-            volumeSlider.OnDragEnded += OnSliderDragEnded;
+            volumeSlider.OnInteractionEnded += OnSliderDragEnded;
         }
 
         // Подписаться на менеджер
@@ -52,15 +57,15 @@ public class Settings_Audio : MonoBehaviour
     private void OnDisable()
     {
         // Отписываемся, чтобы избежать утечек памяти!
-        if (volumeButton != null) 
+        if (muteButton != null) 
         {
-            volumeButton.OnClicked -= OnMuteClicked;
+            muteButton.RemoveListener(OnMuteClicked);
         }
 
         if (volumeSlider != null) 
         {
             volumeSlider.OnValueChanged -= OnSliderChanged;
-            volumeSlider.OnDragEnded -= OnSliderDragEnded;
+            volumeSlider.OnInteractionEnded -= OnSliderDragEnded;
         } 
 
         if (audioManager != null)
@@ -102,15 +107,15 @@ public class Settings_Audio : MonoBehaviour
 
     private void UpdateUI(float _volume, bool _isMuted)
     {
-        if (volumeButton != null)
+        if (muteIconImage != null)
         {
             if (_isMuted)
             {
-                volumeButton.SetMuteVisual(_isMuted);
+                muteIconImage.sprite = muteSprite;
             }
             else
             {
-                volumeButton.Value = _volume;
+                buttonFillVisualizer?.UpdateVisual(_volume);
             }
         }
 

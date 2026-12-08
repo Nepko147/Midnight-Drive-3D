@@ -15,10 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: UI_Sprite_Table
   m_TableCollectionNameGuidString: 2e1d49481802277428c29aebdaa02806
   m_Entries:
-  - m_Id: 475089571840
-    m_Key: key_flag_sprite
-    m_Metadata:
-      m_Items: []
   - m_Id: 1989132652544
     m_Key: key_button_play
     m_Metadata:
@@ -35,9 +31,24 @@ MonoBehaviour:
     m_Key: key_button_quit
     m_Metadata:
       m_Items: []
+  - m_Id: 25318197554978816
+    m_Key: key_button_settings_en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25318281902432256
+    m_Key: key_button_settings_ru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25328895198633984
+    m_Key: key_button_settings_audio_SFX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25329047930019840
+    m_Key: key_button_settings_audio_Music
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
-    - rid: 777541202748375310
     - rid: 777541225496445010
   m_KeyGenerator:
     rid: 777541202748375309
@@ -48,16 +59,6 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1790670864765
-    - rid: 777541202748375310
-      type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_Entries:
-        - m_KeyId: 475089571840
-          m_TableCodes:
-          - en
-          - ru
-        m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
     - rid: 777541225496445010
       type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -75,6 +76,18 @@ MonoBehaviour:
           - en
           - ru
         - m_KeyId: 2540877835374592
+          m_TableCodes:
+          - en
+          - ru
+        - m_KeyId: 25318197554978816
+          m_TableCodes:
+          - en
+          - ru
+        - m_KeyId: 25318281902432256
+          m_TableCodes:
+          - en
+          - ru
+        - m_KeyId: 25329047930019840
           m_TableCodes:
           - en
           - ru

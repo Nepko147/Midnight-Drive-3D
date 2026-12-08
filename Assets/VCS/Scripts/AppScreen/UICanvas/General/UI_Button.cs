@@ -108,27 +108,31 @@ public class UI_Button : MonoBehaviour,
         if (state != _newState)
         {
             state = _newState;
-            var _targetSprite = GetSpriteForState(_newState);
 
             // Прерываем предыдущую анимацию, если она идёт
             fadeTween?.Kill();
 
-            if (visualData_current.TransitionDuration <= 0f)
+            if (visualData_current != null)
             {
-                image.sprite = _targetSprite;
-                image.DOFade(1f, 0f);
-            }
-            else
-            {
-                var _halfDuratioon = visualData_current.TransitionDuration * 0.5f;
-                var _crossfadeSequence = DOTween.Sequence();
+                var _targetSprite = GetSpriteForState(_newState);
 
-                _crossfadeSequence.Append(image.DOFade(0f, _halfDuratioon).SetUpdate(true)) // Игнорируем Time.timeScale
-                             .AppendCallback(() => image.sprite = _targetSprite)
-                             .Append(image.DOFade(1f, _halfDuratioon).SetUpdate(true));
+                if (visualData_current.TransitionDuration <= 0f)
+                {
+                    image.sprite = _targetSprite;
+                    image.DOFade(1f, 0f);
+                }
+                else
+                {
+                    var _halfDuration = visualData_current.TransitionDuration * 0.5f;
+                    var _crossfadeSequence = DOTween.Sequence();
 
-                fadeTween = _crossfadeSequence;
-            }
+                    _crossfadeSequence.Append(image.DOFade(0f, _halfDuration).SetUpdate(true)) // Игнорируем Time.timeScale
+                                 .AppendCallback(() => image.sprite = _targetSprite)
+                                 .Append(image.DOFade(1f, _halfDuration).SetUpdate(true));
+
+                    fadeTween = _crossfadeSequence;
+                }
+            }            
         }
     }
 
@@ -176,7 +180,8 @@ public class UI_Button : MonoBehaviour,
 
     private void OnEnable()
     {
-        if (localizedAsset != null)
+        if (localizedAsset != null
+            && !localizedAsset.IsEmpty)
         {
             // Подписываемся на событие смены языка
             localizedAsset.AssetChanged += UpdateVisualData;
@@ -185,7 +190,8 @@ public class UI_Button : MonoBehaviour,
 
     private void OnDisable()
     {
-        if (localizedAsset != null)
+        if (localizedAsset != null
+            && !localizedAsset.IsEmpty)
         {
             localizedAsset.AssetChanged -= UpdateVisualData;
         }

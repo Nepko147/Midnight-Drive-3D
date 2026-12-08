@@ -27,7 +27,19 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ru
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 725d44a3ec78a2f45baa4cb44c6a08dd
+    m_Address: ru
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a4e905fb2591ed648b75db5a24caf071
+    m_Address: ru
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a82302e2d901f9441841ef6acd7b3c2a
     m_Address: ru
     m_ReadOnly: 1
     m_SerializedLabels:
@@ -35,12 +47,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: afabf9c19c2ed7944b26fba1800ed3e0
     m_Address: ru
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-ru
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d73ab6825cb51a243aaab24c46659760
-    m_Address: Button_Language_Russian_Strip3
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ru

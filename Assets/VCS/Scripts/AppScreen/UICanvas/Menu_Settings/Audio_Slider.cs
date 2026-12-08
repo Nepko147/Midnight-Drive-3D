@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class Audio_Slider : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndDragHandler
+public class Audio_Slider : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     [Header("Visualizer Link")]
     [SerializeField] private UI_FillSpriteVisualizer fillVisualizer;
@@ -12,7 +12,7 @@ public class Audio_Slider : MonoBehaviour, IPointerDownHandler, IDragHandler, IE
     public event Action<float> OnValueChanged;
 
     // Событие, которое сработает когда отпускаем слайдер
-    public event Action OnDragEnded;
+    public event Action OnInteractionEnded;
 
     private RectTransform rectTransform;
     private Image image;
@@ -43,10 +43,10 @@ public class Audio_Slider : MonoBehaviour, IPointerDownHandler, IDragHandler, IE
     
     public void OnDrag(PointerEventData _eventData) => HandleInput(_eventData);
 
-    public void OnEndDrag(PointerEventData _eventData)
+    public void OnPointerUp(PointerEventData _eventData)
     {
         // Оповещаем систему, что пользователь закончил настройку
-        OnDragEnded?.Invoke();
+        OnInteractionEnded?.Invoke();
     }
 
     private void HandleInput(PointerEventData _eventData)
