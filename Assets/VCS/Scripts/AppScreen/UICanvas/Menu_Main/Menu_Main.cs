@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 // Паттерн MVP (Model-View-Presenter)
 // Menu_Main - это Presenter (контроллер).
@@ -10,6 +11,14 @@ public class Menu_Main : MonoBehaviour
     [SerializeField] private UI_Button upgradesButton;
     [SerializeField] private UI_Button settingsButton;
     [SerializeField] private UI_Button quitButton;
+
+    private StateMachine gameStateMachine;
+
+    [Inject]
+    public void Construct(StateMachine _stateMachine)
+    {
+        gameStateMachine = _stateMachine;
+    }
 
     private void OnEnable()
     {   
@@ -34,7 +43,10 @@ public class Menu_Main : MonoBehaviour
 
     private void HandlePlayPressed()
     {
-        // Логика старта игры
+        // Переключаем игру в состояние геймплея или катсцены
+        // gameStateMachine.Enter<GameplayState>();
+        // или
+        // gameStateMachine.Enter<CutsceneState>();
     }
 
     private void HandleUpgradesPressed()
