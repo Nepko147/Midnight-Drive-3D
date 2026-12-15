@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class Audio_Slider : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+public class UI_Slider : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     [Header("Visualizer Link")]
     [SerializeField] private UI_FillSpriteVisualizer fillVisualizer;

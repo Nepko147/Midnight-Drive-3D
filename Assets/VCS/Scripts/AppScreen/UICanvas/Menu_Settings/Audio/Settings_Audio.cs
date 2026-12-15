@@ -13,7 +13,7 @@ public class Settings_Audio : MonoBehaviour
     [SerializeField] private Image muteIconImage;
     [SerializeField] private Sprite muteSprite;
     [SerializeField] private UI_FillSpriteVisualizer buttonFillVisualizer;
-    [SerializeField] private Audio_Slider volumeSlider;
+    [SerializeField] private UI_Slider volumeSlider;
     
     private AudioManager audioManager; // Кэшированная ссылка AudioManager
     // В Unity при уничтожении сцены синглтон может очиститься раньше,

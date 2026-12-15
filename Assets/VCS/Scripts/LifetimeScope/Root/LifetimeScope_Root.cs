@@ -20,6 +20,7 @@ public class LifetimeScope_Root : LifetimeScope
         // 1. Базовые сервисы
         _builder.Register<ISaveService, JsonSaveService>(Lifetime.Singleton);
         _builder.Register<SaveManager>(Lifetime.Singleton);
+        _builder.Register<GraphicsManager>(Lifetime.Singleton).AsSelf();
 
         // 2. MonoBehaviour-Менеджеры
         _builder.RegisterComponentInNewPrefab(audioManagerPrefab, Lifetime.Singleton)

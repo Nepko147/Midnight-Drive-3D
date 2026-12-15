@@ -18,12 +18,20 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 456013877248
-    m_Localized: Play
-    m_Metadata:
-      m_Items: []
   - m_Id: 9232435613696
     m_Localized: Dynamic Text Example
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27893798178529280
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27893976620998656
+    m_Localized: Borderless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27894037417435136
+    m_Localized: Windowed
     m_Metadata:
       m_Items: []
   references:
