@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-German
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-String-Tables-German
+  m_GUID: 9767ba777a798c14984e105a0e21e27d
+  m_SerializeEntries:
+  - m_GUID: 28da50d539e96fa40ba59ee4d234d23a
+    m_Address: UI_Text_Table_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: ecebf2ba16902c342b20d7a3076b64df, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: f994f0ff94c710f40ad6315384f35ac1, type: 2}
+    - {fileID: 11400000, guid: 10990b03df62ba740a9485e1a349f7cd, type: 2}
+    - {fileID: 11400000, guid: 1d0e87507f0fd9c43b9f81bfdd185c35, type: 2}

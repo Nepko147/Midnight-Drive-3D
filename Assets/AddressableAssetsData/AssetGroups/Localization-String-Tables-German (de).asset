@@ -14,13 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GroupName: Localization-String-Tables-German (de)
   m_GUID: a9b6e71a34de14c4bbf80fc29e6fbe08
-  m_SerializeEntries:
-  - m_GUID: 28da50d539e96fa40ba59ee4d234d23a
-    m_Address: UI_Text_Table_de
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-de
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: ecebf2ba16902c342b20d7a3076b64df, type: 2}
   m_SchemaSet:

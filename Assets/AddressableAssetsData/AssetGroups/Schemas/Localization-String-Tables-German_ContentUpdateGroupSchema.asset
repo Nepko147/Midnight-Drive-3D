@@ -9,10 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cf4d8df1d704d5689f3c69bd70d1cb9, type: 3}
-  m_Name: VContainerSettings
+  m_Script: {fileID: 11500000, guid: 5834b5087d578d24c926ce20cd31e6d6, type: 3}
+  m_Name: Localization-String-Tables-German_ContentUpdateGroupSchema
   m_EditorClassIdentifier: 
-  RootLifetimeScope: {fileID: 725629233281104566, guid: df25ab1c6b02d5d479a8dbb935186a14, type: 3}
-  EnableDiagnostics: 0
-  DisableScriptModifier: 0
-  RemoveClonePostfix: 0
+  m_Group: {fileID: 11400000, guid: 350b522f590df9544aba5d8e629818da, type: 2}
+  m_StaticContent: 0

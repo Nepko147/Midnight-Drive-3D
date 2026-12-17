@@ -1,6 +1,7 @@
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
+using UnityEngine.InputSystem;
 
 // Данный класс живёт на протяжении всей игры.
 // Он нужен для хранения глобальных сервисов/менеджеров/состояний.
@@ -14,6 +15,7 @@ public class LifetimeScope_Root : LifetimeScope
 {
     [SerializeField] private AudioManager audioManagerPrefab;
     [SerializeField] private LocalizationManager localizationManagerPrefab;
+    [SerializeField] private InputActionAsset gameInputActions;
 
     protected override void Configure(IContainerBuilder _builder)
     {
@@ -21,6 +23,8 @@ public class LifetimeScope_Root : LifetimeScope
         _builder.Register<ISaveService, JsonSaveService>(Lifetime.Singleton);
         _builder.Register<SaveManager>(Lifetime.Singleton);
         _builder.Register<GraphicsManager>(Lifetime.Singleton).AsSelf();
+        _builder.RegisterInstance(gameInputActions);
+        _builder.Register<InputManager>(Lifetime.Singleton).AsSelf();
 
         // 2. MonoBehaviour-Менеджеры
         _builder.RegisterComponentInNewPrefab(audioManagerPrefab, Lifetime.Singleton)

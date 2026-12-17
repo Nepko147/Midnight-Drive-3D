@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using TMPro;
 
-public class DynamicTextExample : MonoBehaviour
+public class UI_Sting : MonoBehaviour
 {
     [SerializeField] private TMP_Text uiText;
     [SerializeField] private LocalizedString localizedString;

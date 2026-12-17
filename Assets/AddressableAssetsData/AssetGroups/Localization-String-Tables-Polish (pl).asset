@@ -14,13 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GroupName: Localization-String-Tables-Polish (pl)
   m_GUID: 5c2ed672e5ea99f438947af8bb2478dc
-  m_SerializeEntries:
-  - m_GUID: 627f5b830970dd34ab06dedfb1387c0c
-    m_Address: UI_Text_Table_pl
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-pl
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: ecebf2ba16902c342b20d7a3076b64df, type: 2}
   m_SchemaSet:
