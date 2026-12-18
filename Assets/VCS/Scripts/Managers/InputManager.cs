@@ -61,7 +61,16 @@ public class InputManager : ISaveable
         }
         else
         {
-            _displayString = _action.GetBindingDisplayString(_bindingIndex, InputBinding.DisplayStringOptions.DontUseShortDisplayNames);
+            // Получаем путь (переопределённый или стандартный)
+            string _path = _action.bindings[_bindingIndex].effectivePath;
+
+            _displayString = InputControlPath.ToHumanReadableString(
+                _path,
+                InputControlPath.HumanReadableStringOptions.OmitDevice |
+                InputControlPath.HumanReadableStringOptions.UseShortNames
+            );
+
+            _displayString = _displayString.Trim('"').ToUpper();
         }
 
         return _displayString;
@@ -83,6 +92,9 @@ public class InputManager : ISaveable
             // Останавливаем предыдущую операцию, если она была запущена
             rebindOperation?.Cancel();
 
+            // Запоминаем старую клавишу этого действия до переназначения (для обмена при конфликте)
+            string _previousBindingPath = _action.bindings[_bindingIndex].effectivePath;
+
             // На время переназначения действие нужно выключить (требование Unity Input System)
             _action.Disable();
 
@@ -95,6 +107,9 @@ public class InputManager : ISaveable
                 .OnMatchWaitForAnother(0.1f)
                 .OnComplete(_operation =>
                 {
+                    // Проверяем и разрешаем конфликты с другими действиями
+                    ResolveDuplicateBindings(_action, _bindingIndex, _previousBindingPath);
+
                     FinishRebind(_action);
                     saveManager.SaveGame();
                     OnBindingsChanged?.Invoke();
@@ -107,6 +122,34 @@ public class InputManager : ISaveable
                 });
 
             rebindOperation.Start();
+        }
+    }
+
+    private void ResolveDuplicateBindings(InputAction _targetAction, int _targetBindingIndex, string _previousPath)
+    {
+        string _newPath = _targetAction.bindings[_targetBindingIndex].effectivePath;
+
+        if (!string.IsNullOrEmpty(_newPath)) 
+        {
+            // Проходим по всем действиям в той же карте (например, Gameplay)
+            foreach (InputAction _otherAction in _targetAction.actionMap.actions)
+            {
+                for (int _i = 0; _i < _otherAction.bindings.Count; _i++)
+                {
+                    // Пропускаем само действие и бинд, который мы только что настроили
+                    if (_otherAction == _targetAction && _i == _targetBindingIndex) continue;
+
+                    // Пропускаем заголовки составных привязок (Composite, например "2D Vector")
+                    if (_otherAction.bindings[_i].isComposite) continue;
+
+                    // Если нашли совпадение клавиши у другого действия
+                    if (_otherAction.bindings[_i].effectivePath == _newPath)
+                    {
+                        // Меняем клавиши местами (Swap): отдаём конфликтующему действию нашу старую клавишу
+                        _otherAction.ApplyBindingOverride(_i, _previousPath);
+                    }
+                }
+            }
         }
     }
 

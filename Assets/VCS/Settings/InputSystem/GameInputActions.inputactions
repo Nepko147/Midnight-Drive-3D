@@ -28,7 +28,7 @@
                 {
                     "name": "",
                     "id": "0467095e-4dce-41a7-8f1e-d82840655a5e",
-                    "path": "<Keyboard>/#(A)",
+                    "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -39,7 +39,7 @@
                 {
                     "name": "",
                     "id": "2df25a93-f849-4f63-8812-5865bc29c9d7",
-                    "path": "<Keyboard>/#(D)",
+                    "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

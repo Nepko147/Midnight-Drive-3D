@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Components;
 using TMPro;
 using VContainer;
 
@@ -12,6 +13,7 @@ public class Settings_Input_Row : MonoBehaviour
     [SerializeField] private int bindingIndex = 0;
 
     [Header("UI Links")]
+    [SerializeField] private LocalizeStringEvent actionTitleLocalizer;
     [SerializeField] private UI_Button rebindButton;
     [SerializeField] private TMP_Text keyNameText;
     [SerializeField] private LocalizedString waitingForInputText; // Локализованная строка "Press any key..."
@@ -23,6 +25,22 @@ public class Settings_Input_Row : MonoBehaviour
     public void Construct(InputManager _inputManager)
     {
         inputManager = _inputManager;
+    }
+
+    public void Setup(LocalizedString _title, InputActionReference _actionRef, int _bindingIndex)
+    {
+        actionReference = _actionRef;
+        bindingIndex = _bindingIndex;
+
+        if (actionTitleLocalizer != null 
+            && _title != null
+            && !_title.IsEmpty)
+        {
+            actionTitleLocalizer.StringReference = _title;
+            actionTitleLocalizer.RefreshString();
+        }
+
+        UpdateVisual();
     }
 
     private void OnEnable()
