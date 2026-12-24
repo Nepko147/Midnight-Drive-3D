@@ -197,10 +197,23 @@ public class UI_Button : MonoBehaviour,
         }
         
         fadeTween?.Kill();
+        fadeTween = null;
 
         isPointerInside = false;
         isPointerDown = false;
         state = ButtonState.Normal;
+
+        if (image != null)
+        {
+            Color _color = image.color;
+            _color.a = 1f;
+            image.color = _color;
+
+            if (visualData_current != null)
+            {
+                image.sprite = GetSpriteForState(ButtonState.Normal);
+            }
+        }
     }
 
     private void Awake()

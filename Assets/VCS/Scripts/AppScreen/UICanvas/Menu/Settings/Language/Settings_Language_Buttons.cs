@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using VContainer;
 
-public class Settings_Language : MonoBehaviour
+public class Settings_Language_Buttons : MonoBehaviour
 {
     [Serializable]
     public struct LanguageButtonBinding

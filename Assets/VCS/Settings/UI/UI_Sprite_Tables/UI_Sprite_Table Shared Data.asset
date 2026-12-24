@@ -47,6 +47,26 @@ MonoBehaviour:
     m_Key: button_settings_audio_Music
     m_Metadata:
       m_Items: []
+  - m_Id: 30431096178876416
+    m_Key: button_audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30431169587585024
+    m_Key: button_controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30431216895139840
+    m_Key: button_graphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30431254580961280
+    m_Key: button_language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30450539919450112
+    m_Key: button_back
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 777541225496445010
@@ -88,6 +108,26 @@ MonoBehaviour:
           - en
           - ru
         - m_KeyId: 25329047930019840
+          m_TableCodes:
+          - en
+          - ru
+        - m_KeyId: 30431096178876416
+          m_TableCodes:
+          - en
+          - ru
+        - m_KeyId: 30431169587585024
+          m_TableCodes:
+          - en
+          - ru
+        - m_KeyId: 30431216895139840
+          m_TableCodes:
+          - en
+          - ru
+        - m_KeyId: 30431254580961280
+          m_TableCodes:
+          - en
+          - ru
+        - m_KeyId: 30450539919450112
           m_TableCodes:
           - en
           - ru

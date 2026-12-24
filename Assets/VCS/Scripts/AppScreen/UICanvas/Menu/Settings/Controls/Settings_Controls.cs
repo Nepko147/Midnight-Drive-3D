@@ -5,7 +5,7 @@ using UnityEngine.Localization;
 using VContainer;
 using VContainer.Unity;
 
-public class Settings_Input : MonoBehaviour
+public class Settings_Controls_Rows : MonoBehaviour
 {
     [Serializable]
     public struct InputActionEntry
